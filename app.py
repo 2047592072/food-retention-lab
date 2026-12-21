@@ -1,7 +1,14 @@
 import os
+import sys
 from pathlib import Path
 import streamlit as st
-from analysis_lab import run, funnel
+from funnel import funnel
+
+web = sys.platform == "emscripten"
+if web:
+    from snapshot import read_snapshot
+else:
+    from analysis_lab import run
 
 st.set_page_config(page_title="外卖新客复购分析", layout="wide")
 source = os.getenv("FOOD_DB", "")
@@ -9,11 +16,13 @@ source = os.getenv("FOOD_DB", "")
 
 @st.cache_data(show_spinner="正在核对订单、会话和实验分组…")
 def report(path, modified):
+    if web:
+        return read_snapshot()
     return run(path)
 
 
 st.title("新客吃完第一单，还会回来吗？")
-st.caption(("原项目模拟数据" if source else "独立模拟数据 · 演示模式") +
+st.caption(("原项目模拟数据" if source or web else "独立模拟数据 · 演示模式") +
            "　｜　截至 2026 年 6 月 30 日 00:00　｜　金额单位为印度卢比")
 r = report(source, Path(source).stat().st_mtime_ns if source else 0)
 k = r["kpi"]
@@ -55,7 +64,7 @@ with ab:
         st.metric("实验组 − 对照组", f"{100*exp['diff']:+.2f} 个百分点")
         st.write(f"95% 置信区间 [{100*exp['low']:.2f}, {100*exp['high']:.2f}] 个百分点，双侧 p = {exp['p']:.3g}")
     st.caption("14 天是短期实验指标。评估长期收益还需跟踪 30 天复购率、券成本与每位用户贡献利润。")
-    if source:
+    if source or web:
         st.warning("原项目的实验结果独立模拟，不能将它与订单表拼接来推断 30 天发券效果。")
 with checks:
     st.subheader("订单清洗记录")
