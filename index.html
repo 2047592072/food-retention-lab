@@ -3,70 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>外卖新客复购分析 · Food Retention Lab</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23147d73'/%3E%3Cpath d='M8 23V15M16 23V10M24 23V6' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css">
+  <title>正在打开外卖新客复购看板</title>
+  <link rel="canonical" href="https://food-retention-lab-2047592072.streamlit.app/">
+  <meta http-equiv="refresh" content="0; url=https://food-retention-lab-2047592072.streamlit.app/">
+  <script>window.location.replace(document.querySelector('link[rel="canonical"]').href);</script>
   <style>
-    html,body,#root{height:100%;margin:0}
-    #preview{box-sizing:border-box;position:fixed;inset:0;z-index:99999;background:#f4f8f6;color:#183231;overflow:auto;font:16px/1.65 system-ui,sans-serif}
-    #preview main{max-width:760px;margin:10vh auto;padding:0 6vw}
-    #preview h1{font-size:clamp(24px,4vw,34px);line-height:1.4;margin:12px 0 25px}
-    #preview b,#preview a{color:#116c61}
-    #preview section{background:white;padding:24px;border-left:5px solid #147d73;border-radius:8px}
-    #preview strong{display:block;color:#116c61;font-size:38px}
-    #preview p{margin:12px 0}
-    #preview footer{margin-top:28px;color:#516862;font-size:14px}
+    body { margin: 12vh auto; max-width: 36rem; padding: 0 1.5rem; font: 17px/1.7 system-ui,sans-serif; background: #f4f8f6; color: #183231; }
+    h1 { font-size: 1.5rem; }
+    a { color: #116c61; text-underline-offset: .2em; }
   </style>
 </head>
 <body>
-  <div id="preview"><main>
-    <b>外卖新客复购分析　/　模拟数据</b>
-    <h1>新客吃完第一单，还会回来吗？</h1>
-    <section>
-      首单后 30 天复购率<strong id="rate">…</strong>
-      <div id="count"></div>
-    </section>
-    <footer><p id="status" role="status">正在加载 Streamlit 交互看板，首次访问需要下载运行环境…</p>
-    <a href="https://github.com/2047592072/food-retention-lab#readme">浏览分析报告与源代码</a></footer>
-    <noscript>请启用 JavaScript 查看交互看板。</noscript>
-  </main></div>
-  <div id="root"></div>
-  <script type="module">
-    const preview = document.querySelector("#preview"), root = document.querySelector("#root");
-    const status = document.querySelector("#status");
-    const watch = new MutationObserver(() => {
-      if (root.querySelector('[data-testid="stMetric"]')) {
-        preview.remove(); watch.disconnect();
-      } else if(root.querySelector('[data-testid="stException"]')) {
-        preview.remove(); watch.disconnect();
-      }
-    });
-    watch.observe(root, {childList:true, subtree:true});
-    const delay = setTimeout(() => {
-      status.textContent = "交互看板仍在加载。若网络无法访问运行库，可先阅读完整分析报告。";
-    }, 35000);
-    try {
-      const files = {};
-      const [{mount}] = await Promise.all([
-        import("https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js"),
-        ...["app.py","snapshot.py","summary.json","funnel.py"].map(async name => {
-          const res = await fetch("./"+name);
-          if (!res.ok) throw Error(name+" "+res.status);
-          files[name] = await res.text();
-          if(name === "summary.json") {
-            const {rate,n,x}=JSON.parse(files[name]).kpi;
-            document.querySelector("#rate").textContent=(100*rate).toFixed(2)+"%";
-            document.querySelector("#count").textContent=n.toLocaleString("zh-CN")+" 名观察满 30 天的新客中，"+x.toLocaleString("zh-CN")+" 人再次购买。";
-          }
-        })
-      ]);
-      mount({entrypoint:"app.py", files},root);
-    } catch(error) {
-      clearTimeout(delay);
-      console.error(error);
-      status.textContent = "运行环境加载失败，请刷新页面重试或查看分析报告。";
-    }
-  </script>
+  <main>
+    <h1>正在打开外卖新客复购看板…</h1>
+    <p>如果没有自动跳转，请<a href="https://food-retention-lab-2047592072.streamlit.app/">直接打开 Streamlit 看板</a>。</p>
+  </main>
 </body>
 </html>
