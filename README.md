@@ -1,12 +1,16 @@
 # 外卖新客复购分析 · Food Retention Lab
 
+**[打开在线 Streamlit 交互看板 ↗](https://2047592072.github.io/food-retention-lab/)**
+
+无需登录或安装软件。首次打开需加载浏览器运行环境。建议先进入「转化漏斗」，切换 Android 和 iOS，对比结算到支付的转化率。
+
 **新客下完第一单，为什么没有再回来？** 本项目以外卖平台的新客留存为目标，用 SQLite、Python 和 Streamlit 把数据清洗、北极星指标选择、漏斗诊断与发券实验串起来。
 
-推荐阅读 [Vaibhav Divakar 的 food-delivery-product-analytics](https://github.com/vaibhavdivakar775/food-delivery-product-analytics)。本仓库为独立编写的中文配套练习，增加了清洗记录、观察窗口校验、漏斗时间逆序检查及自动化测试。两套数据均为模拟数据。仓库只含独立示例和参考链接，未打包上游代码或数据。
+推荐阅读 [Vaibhav Divakar 的 food-delivery-product-analytics](https://github.com/vaibhavdivakar775/food-delivery-product-analytics)。本仓库为独立编写的中文配套练习，增加了清洗记录、观察窗口校验、漏斗时间逆序检查及自动化测试。两套数据均为模拟数据。网页版只加载复算后的汇总表，不包含上游原始明细或数据库。
 
 ## 先看业务结论
 
-以下数字来自对[原项目固定版本](https://github.com/vaibhavdivakar775/food-delivery-product-analytics/tree/a14df42a743fc48f4881c7c8161dfb25dbf9035c)的本地复算。默认启动使用本仓库独立生成的数据，数值会不同。
+在线看板和下表使用同一份[原项目固定版本](https://github.com/vaibhavdivakar775/food-delivery-product-analytics/tree/a14df42a743fc48f4881c7c8161dfb25dbf9035c)的复算结果。本地默认启动使用本仓库独立生成的数据，数值会不同。
 
 | 业务问题 | 结果 | 建议 |
 | --- | --- | --- |
@@ -25,7 +29,13 @@
 - **验证**只看观察满 60 天的新客，比较第 31–60 天有购买的比例。原项目早期复购组为 50.94%，早期未复购组为 1.09%。模拟器设定会放大这种相关性，实际使用前要跨渠道、跨月份验证，并核对长期贡献利润。
 - **过程与护栏**跟踪加购到结算、结算到支付和首单准时表现，同时检查取消率、已送达订单均价和人均券成本。自然月 M1 留存与滚动 30 天复购使用不同的时间窗口。
 
-## 如何运行
+## 网页版如何更新
+
+GitHub Pages 从 `main` 分支根目录发布。[网页入口](index.html) 通过 [Stlite](https://github.com/whitphx/stlite) 在访客浏览器中运行同一个 [app.py](app.py)。页面从 [summary.json](summary.json) 加载汇总值，平台切换与会话筛选在浏览器内完成。
+
+如需刷新数据，按照下文生成参考数据库后执行 `python snapshot.py upstream/data/delivery.db`。检查汇总结果后提交更新的 `summary.json` 并推送到 `main`。数据库本身无需上传。
+
+## 如何在本机运行
 
 建议使用 Python 3.12。在仓库目录运行以下 PowerShell 命令即可启动独立示例，无需下载数据或配置密钥。
 
