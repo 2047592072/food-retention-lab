@@ -1,8 +1,8 @@
 # 外卖新客复购分析 · Food Retention Lab
 
-**[打开在线 Streamlit 交互看板 ↗](https://2047592072.github.io/food-retention-lab/)**
+**[打开在线 Streamlit 交互看板 ↗](https://food-retention-lab-2047592072.streamlit.app/)**
 
-无需登录或安装软件。首次打开需加载浏览器运行环境。建议先进入「转化漏斗」，切换 Android 和 iOS，对比结算到支付的转化率。
+看板托管于 Streamlit Community Cloud，无需登录或安装软件。如应用处于休眠状态，请点击页面上的唤醒按钮。进入「转化漏斗」后，可切换 Android 和 iOS，对比结算到支付的转化率。
 
 **新客下完第一单，为什么没有再回来？** 本项目以外卖平台的新客留存为目标，用 SQLite、Python 和 Streamlit 把数据清洗、北极星指标选择、漏斗诊断与发券实验串起来。
 
@@ -31,9 +31,9 @@
 
 ## 网页版如何更新
 
-GitHub Pages 从 `main` 分支根目录发布。[网页入口](index.html) 通过 [Stlite](https://github.com/whitphx/stlite) 在访客浏览器中运行同一个 [app.py](app.py)。页面从 [summary.json](summary.json) 加载汇总值，平台切换与会话筛选在浏览器内完成。
+Streamlit Community Cloud 从 `main` 分支的 [streamlit_app.py](streamlit_app.py) 启动 [app.py](app.py)。服务器读取 [summary.json](summary.json) 并处理筛选，访客无需下载 Python 运行环境。
 
-如需刷新数据，按照下文生成参考数据库后执行 `python snapshot.py upstream/data/delivery.db`。检查汇总结果后提交更新的 `summary.json` 并推送到 `main`。数据库本身无需上传。
+如需刷新数据，按照下文生成参考数据库后执行 `python snapshot.py upstream/data/delivery.db`，使用 `python -m streamlit run streamlit_app.py` 预览。检查汇总结果后提交更新的 `summary.json` 并推送到 `main`。数据库本身无需上传。
 
 ## 如何在本机运行
 
