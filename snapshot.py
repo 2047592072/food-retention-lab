@@ -1,4 +1,4 @@
-"""Export only aggregate statistics for the GitHub Pages app."""
+"""Export aggregate statistics for both public dashboards."""
 import json
 from pathlib import Path
 import pandas as pd

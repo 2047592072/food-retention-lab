@@ -4,7 +4,7 @@ from pathlib import Path
 import streamlit as st
 from funnel import funnel
 
-web = sys.platform == "emscripten"
+web = sys.platform == "emscripten" or globals().get("USE_SNAPSHOT", False)
 if web:
     from snapshot import read_snapshot
 else:
@@ -24,7 +24,8 @@ def report(path, modified):
 st.title("新客吃完第一单，还会回来吗？")
 st.caption(("原项目模拟数据" if source or web else "独立模拟数据 · 演示模式") +
            "　｜　截至 2026 年 6 月 30 日 00:00　｜　金额单位为印度卢比")
-r = report(source, Path(source).stat().st_mtime_ns if source else 0)
+data_file = Path(__file__).with_name("summary.json") if web else Path(source) if source else None
+r = report(source, data_file.stat().st_mtime_ns if data_file else 0)
 k = r["kpi"]
 for col, label, val in zip(st.columns(4),
         ["30 天复购率", "复购人数 / 满 30 天新客", "取消率", "已送达订单均价"],

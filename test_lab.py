@@ -76,6 +76,20 @@ class LabTest(unittest.TestCase):
         self.assertEqual(len(a.tabs), 4)
         self.assertIn("流失", a.info[0].value)
 
+    def test_cloud_snapshot(self):
+        from snapshot import read_snapshot
+        data = read_snapshot()
+        a = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=60).run()
+        self.assertFalse(a.exception)
+        self.assertEqual(a.metric[0].value, f"{data['kpi'].rate:.2%}")
+        self.assertEqual(len(a.tabs), 4)
+        a.radio[0].set_value("Android").run()
+        self.assertFalse(a.exception)
+        self.assertIn("55,278", a.info[0].value)
+        a.checkbox[0].check().run()
+        self.assertFalse(a.exception)
+        self.assertIn("18,191", a.info[0].value)
+
 
 if __name__ == "__main__":
     unittest.main()
